@@ -1,3 +1,13 @@
+# Alert integration prototype infrastructure
+
+We will deploy our prototype on the Antares at NCSA Kubernetes cluster (`cluster-antares`). 
+
+Members of the development team will control the deployment via [the ArgoCD web interface](https://antares.ncsa.illinois.edu/argo-cd). [Members of the GitLab.com group `antares-at-ncsa`](https://gitlab.com/groups/antares-at-ncsa/-/group_members) may login via the **SSO Login** button followed by the **Log in with GitLab** button (not CIRCUSES).
+
+All protoype deployment components will be defined in the deployment repo at https://github.com/scimma/alert-integration-demo. More specifically, the ArgoCD "root app" for this project is defined in https://github.com/scimma/alert-integration-demo/tree/main/apps/scimma and it is this ArgoCD Application definition that can be viewed at https://antares.ncsa.illinois.edu/argo-cd/applications/scimma. 
+
+Components like the broker will be defined in their own Helm chart for example under `/charts/broker` in the deployment repo, and it will have a corresponding ArgoCD Application manifest under `/apps/scimma/templates`.
+
 # Meeting notes
 
 ## 2022/05/17 Meeting notes
