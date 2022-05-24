@@ -10,6 +10,13 @@ Components like the broker will be defined in their own Helm chart for example u
 
 # Meeting notes
 
+## 2022/05/25 Meeting notes
+
+### Proposal for broker architecture
+
+![image](https://user-images.githubusercontent.com/56734137/170085979-9701be1b-b57c-4000-a275-5a45eb6f98a5.png)
+
+
 ## 2022/05/17 Meeting notes
 
 ### Notes
