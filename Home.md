@@ -14,6 +14,8 @@ Components like the broker will be defined in their own Helm chart for example u
 
 ### Proposal for broker architecture
 
+Three deployments all running the same image but different commands to execute separate scripts within the image; two for subscribing/publishing from/to hopskotch and one to poll the database for new alerts and run filters to generate derived alerts and dump them in the database.
+
 ![image](https://user-images.githubusercontent.com/56734137/170085979-9701be1b-b57c-4000-a275-5a45eb6f98a5.png)
 
 
