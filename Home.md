@@ -12,11 +12,11 @@ Components like the broker will be defined in their own Helm chart for example u
 
 ## 2022/05/25 Meeting notes
 
-### Proposal for broker architecture
+### Discussion about broker architecture
 
-Three deployments all running the same image but different commands to execute separate scripts within the image; two for subscribing/publishing from/to hopskotch and one to poll the database for new alerts and run filters to generate derived alerts and dump them in the database.
+Updated the broker architecture diagram after discussion about how to proceed. Now there are two diagrams: one for the intermediate broker that does not interact with Hopskotch, and a second one for the full demo.
 
-![image](https://user-images.githubusercontent.com/56734137/170085979-9701be1b-b57c-4000-a275-5a45eb6f98a5.png)
+![broker_diagram](https://github.com/scimma/alert-integration-demo/blob/eda50de416a0cf25027d6dc46e1588bd6be4c41a/docs/broker.drawio.png)
 
 
 ## 2022/05/17 Meeting notes
