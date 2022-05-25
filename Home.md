@@ -34,3 +34,13 @@ Three deployments all running the same image but different commands to execute s
 * [ ] Andrew will help Deep construct a Docker Compose environment to develop these additional components. This environment will translate fairly directly into a Helm chart.
 * [ ] Deep will copy the SQL database integration pattern found for example in the [SPT3G API server](https://gitlab.com/spt3g/kubernetes/-/blob/main/src/spt-api-server/src/dbconnector.py) source code.
 * [ ] Felipe will start drafting a Helm chart for the broker.
+
+## 2022/05/25 Meeting notes
+* Notes about the `deep_broker` image
+    - elcid.py: loads the ML model, and produces predictions
+    - utils.py: Utilities for opening skymaps etc
+    - GW170817_ingest.py: (TBD:Will open a connection to topic X in the diagram above, and) publish to Photometry table in, say, 0.1s.
+    - run_filter.py: Wrapper around the main functionality in elcid.py, and write to Results table
+    - create_ingestion_table.py: Create "Photometry" table which is 2 column - time and values
+    - create_results_table.py: Create "Results" table which is also 2 column - time and values
+    - publish_alert.py: Poll Results table and publish to topic Y
