@@ -10,6 +10,15 @@ Components like the broker will be defined in their own Helm chart for example u
 
 # Meeting notes
 
+## 2022/05/31 Meeting notes
+
+Felipe and Andrew reviewed [the current state of the TOM](https://github.com/scimma/alert-integration-demo/commit/f2b398b79e50fa7e2af32cd3e2859f0d4964153f) to discuss how to build the alert broker module for the demo. The current module is [from the tutorial module](https://tom-toolkit.readthedocs.io/en/latest/brokers/create_broker.html). We can use this simple model as a basis for our demo. Here's the idea:
+
+- In the [Alert query creation form](https://antares.ncsa.illinois.edu/tom/alerts/query/create/?broker=Alerts%20Integration%20Demo) we can replace `Target name` with something like `Classifier threshold` where we specify a classifier confidence percentage threshold for generating Targets.
+- When the query is Run manually, [the `fetch_alerts()` function](https://github.com/scimma/alert-integration-demo/blob/f2b398b79e50fa7e2af32cd3e2859f0d4964153f/src/tom/alerts_demo/alerts_demo/broker.py#L18) will use the `hop.client` to consume messages in the derived alerts topic published by our broker. These messages will be parsed and those with confidence values surpassing the threshold will be shown in the results list so that the user can save them as Targets.
+- During the demo, the broker will be publishing these alerts in real-time every few seconds. We can show how subsequent runs of the TOM alerts query will collect new alerts.
+- In practice, we will probably need a topic message index entered as part of the Query definition that specifies the last message index in the Hop topic so that we can see new alerts being identified in real time as we re-run the classifier for the demo on the test input data.
+
 ## 2022/05/25 Meeting notes
 
 ### Discussion about broker architecture
