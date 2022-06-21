@@ -10,6 +10,16 @@ Components like the broker will be defined in their own Helm chart for example u
 
 # Meeting notes
 
+## 2022/06/21 Meeting notes
+
+Deep will create the three scripts driving the additional three Deployments needed for the demo as shown in the block diagram:
+
+1. Source data publisher to hopskotch alert topic
+1. Source alert topic subscriber that populates photometry database table
+1. Derived alert topic publisher that polls the results table in the database and publishes to a second hopskotch topic that will be queried by the TOM
+
+Andrew will construct the broker Helm chart in the interest of time. The Hopskotch credentials will remain the same; Deep will create the new topic in the same `circuses-demo` channel that Andrew and Deep both have permissions for, allowing us to grant the existing deployed hopskotch credentials permissions on the new topics without generating new credentials.
+
 ## 2022/05/31 Meeting notes
 
 Felipe and Andrew reviewed [the current state of the TOM](https://github.com/scimma/alert-integration-demo/commit/f2b398b79e50fa7e2af32cd3e2859f0d4964153f) to discuss how to build the alert broker module for the demo. The current module is [from the tutorial module](https://tom-toolkit.readthedocs.io/en/latest/brokers/create_broker.html). We can use this simple model as a basis for our demo. Here's the idea:
